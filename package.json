@@ -1,0 +1,17 @@
+{
+  "name": "buzon-de-santa",
+  "version": "1.0.0",
+  "description": "Correspondencia de Santa (Buzón de Santa) - Aplicación web navideña lista para Google Cloud Run",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^9.4.1",
+    "@google/genai": "^3.9.0",
+    "express": "^4.21.2"
+  }
+}

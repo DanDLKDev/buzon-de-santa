@@ -1,0 +1,377 @@
+?<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Correspondencia de Santa · Buzón del Polo Norte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Nieve sutil en Canvas detrás de las tarjetas -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-top-row">
+      <div class="header-badge">Edición Especial · Villa Quién &amp; Polo Norte</div>
+      <button
+        id="audio-toggle"
+        type="button"
+        class="audio-toggle"
+        aria-pressed="true"
+        aria-label="Silenciar efectos de sonido"
+        title="Activar o silenciar efectos de sonido"
+      >
+        <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07M18.36 5.64a9 9 0 0 1 0 12.73" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+          <path d="M22 9l-6 6M16 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="audio-label">Audio activo</span>
+      </button>
+    </div>
+    <h1>Correspondencia de Santa</h1>
+    <p class="subtitle">
+      Escribe tu carta, vigila al elfo cartero subir al buzón y descubre qué opina Santa de tu año.
+    </p>
+  </header>
+
+  <main class="main-grid">
+    <!-- PANEL IZQUIERDO: FORMULARIO -->
+    <section class="card form-panel" aria-labelledby="form-title">
+      <!-- Adornos de muérdago/acebo en esquinas superiores -->
+      <svg class="holly-corner holly-tl" viewBox="0 0 80 80" aria-hidden="true">
+        <g stroke="#1A241B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M36 38 C30 29 24 27 18 24 C20 30 16 34 9 37 C15 41 16 46 13 53 C21 50 27 50 34 43 Z" fill="#166534" />
+          <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#15803D" />
+          <path d="M38 35 C42 26 44 17 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#166534" stroke="none" />
+          <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#15803D" />
+          <path d="M38 41 C49 42 60 44 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#166534" stroke="none" />
+          <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="none" />
+          <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="none" />
+          <path d="M13 38 L33 40 M20 30 L24 39 M18 47 L25 40 M44 11 L38 34 M34 19 L41 22 M51 20 L40 26 M66 46 L40 42 M56 36 L53 44 M59 55 L52 44" fill="none" stroke="#DCFCE7" stroke-width="1.35" />
+          <circle cx="38" cy="39" r="11" fill="rgba(26, 36, 27, 0.22)" stroke="none" />
+          <circle cx="33" cy="36" r="5.6" fill="#DC2626" />
+          <circle cx="42.5" cy="33" r="5.2" fill="#DC2626" />
+          <circle cx="41.5" cy="43" r="5.4" fill="#DC2626" />
+          <circle cx="31.5" cy="44" r="4.8" fill="#DC2626" />
+          <circle cx="31.2" cy="34.2" r="1.6" fill="#FFFFFF" stroke="none" />
+          <circle cx="40.8" cy="31.3" r="1.5" fill="#FFFFFF" stroke="none" />
+          <circle cx="39.8" cy="41.2" r="1.5" fill="#FFFFFF" stroke="none" />
+          <circle cx="30" cy="42.5" r="1.3" fill="#FFFFFF" stroke="none" />
+        </g>
+      </svg>
+      <svg class="holly-corner holly-tr" viewBox="0 0 80 80" aria-hidden="true">
+        <g stroke="#1A241B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M36 38 C30 29 24 27 18 24 C20 30 16 34 9 37 C15 41 16 46 13 53 C21 50 27 50 34 43 Z" fill="#166534" />
+          <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#15803D" />
+          <path d="M38 35 C42 26 44 17 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#166534" stroke="none" />
+          <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#15803D" />
+          <path d="M38 41 C49 42 60 44 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#166534" stroke="none" />
+          <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="none" />
+          <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="none" />
+          <path d="M13 38 L33 40 M20 30 L24 39 M18 47 L25 40 M44 11 L38 34 M34 19 L41 22 M51 20 L40 26 M66 46 L40 42 M56 36 L53 44 M59 55 L52 44" fill="none" stroke="#DCFCE7" stroke-width="1.35" />
+          <circle cx="38" cy="39" r="11" fill="rgba(26, 36, 27, 0.22)" stroke="none" />
+          <circle cx="33" cy="36" r="5.6" fill="#DC2626" />
+          <circle cx="42.5" cy="33" r="5.2" fill="#DC2626" />
+          <circle cx="41.5" cy="43" r="5.4" fill="#DC2626" />
+          <circle cx="31.5" cy="44" r="4.8" fill="#DC2626" />
+          <circle cx="31.2" cy="34.2" r="1.6" fill="#FFFFFF" stroke="none" />
+          <circle cx="40.8" cy="31.3" r="1.5" fill="#FFFFFF" stroke="none" />
+          <circle cx="39.8" cy="41.2" r="1.5" fill="#FFFFFF" stroke="none" />
+          <circle cx="30" cy="42.5" r="1.3" fill="#FFFFFF" stroke="none" />
+        </g>
+      </svg>
+
+      <div class="card-header">
+        <span class="stamp-tag">Correo Exprés</span>
+        <h2 id="form-title">Tu carta para Santa</h2>
+      </div>
+
+      <form id="carta-form" novalidate>
+        <div class="field-group">
+          <label for="nombre">Nombre completo o apodo</label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            maxlength="60"
+            placeholder="Ej. Valentina"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="ciudad">Ciudad y país</label>
+          <input
+            id="ciudad"
+            name="ciudad"
+            type="text"
+            maxlength="80"
+            placeholder="Ej. Bogotá, Colombia"
+            required
+          />
+        </div>
+
+        <fieldset class="field-group behavior-group">
+          <legend>¿Cómo estuvo tu comportamiento este año?</legend>
+          <div class="behavior-options">
+            <label class="behavior-option">
+              <input
+                type="radio"
+                name="comportamiento"
+                value="Me porté muy bien"
+                checked
+              />
+              <span class="behavior-pill pill-good">
+                <span class="pill-dot" aria-hidden="true">★</span>
+                <span>Me porté muy bien</span>
+              </span>
+            </label>
+
+            <label class="behavior-option">
+              <input
+                type="radio"
+                name="comportamiento"
+                value="Hice lo que pude"
+              />
+              <span class="behavior-pill pill-ok">
+                <span class="pill-dot" aria-hidden="true">✦</span>
+                <span>Hice lo que pude</span>
+              </span>
+            </label>
+
+            <label class="behavior-option">
+              <input
+                type="radio"
+                name="comportamiento"
+                value="Modo Grinch"
+              />
+              <span class="behavior-pill pill-grinch">
+                <span class="pill-dot" aria-hidden="true">☃</span>
+                <span>Modo Grinch</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="carta">Tu carta y lista de deseos</label>
+            <span id="char-counter" class="char-counter" aria-live="polite">0 / 500</span>
+          </div>
+          <textarea
+            id="carta"
+            name="carta"
+            rows="5"
+            maxlength="500"
+            placeholder="Querido Santa, este año quiero contarte que..."
+            required
+          ></textarea>
+        </div>
+
+        <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+        <button id="submit-btn" type="submit" class="btn-submit">
+          <span class="btn-label">Enviar al Polo Norte</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- PANEL DERECHO: ESCENA POSTAL + CARTAS RECIENTES -->
+    <div class="right-column">
+      <section class="card scene-panel" aria-labelledby="scene-title">
+        <!-- Adornos de muérdago/acebo en esquinas superiores -->
+        <svg class="holly-corner holly-tl" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#1A241B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M36 38 C30 29 24 27 18 24 C20 30 16 34 9 37 C15 41 16 46 13 53 C21 50 27 50 34 43 Z" fill="#166534" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#15803D" />
+            <path d="M38 35 C42 26 44 17 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#166534" stroke="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#15803D" />
+            <path d="M38 41 C49 42 60 44 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#166534" stroke="none" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="none" />
+            <path d="M13 38 L33 40 M20 30 L24 39 M18 47 L25 40 M44 11 L38 34 M34 19 L41 22 M51 20 L40 26 M66 46 L40 42 M56 36 L53 44 M59 55 L52 44" fill="none" stroke="#DCFCE7" stroke-width="1.35" />
+            <circle cx="38" cy="39" r="11" fill="rgba(26, 36, 27, 0.22)" stroke="none" />
+            <circle cx="33" cy="36" r="5.6" fill="#DC2626" />
+            <circle cx="42.5" cy="33" r="5.2" fill="#DC2626" />
+            <circle cx="41.5" cy="43" r="5.4" fill="#DC2626" />
+            <circle cx="31.5" cy="44" r="4.8" fill="#DC2626" />
+            <circle cx="31.2" cy="34.2" r="1.6" fill="#FFFFFF" stroke="none" />
+            <circle cx="40.8" cy="31.3" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="39.8" cy="41.2" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="30" cy="42.5" r="1.3" fill="#FFFFFF" stroke="none" />
+          </g>
+        </svg>
+        <svg class="holly-corner holly-tr" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#1A241B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M36 38 C30 29 24 27 18 24 C20 30 16 34 9 37 C15 41 16 46 13 53 C21 50 27 50 34 43 Z" fill="#166534" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#15803D" />
+            <path d="M38 35 C42 26 44 17 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#166534" stroke="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#15803D" />
+            <path d="M38 41 C49 42 60 44 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#166534" stroke="none" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="none" />
+            <path d="M13 38 L33 40 M20 30 L24 39 M18 47 L25 40 M44 11 L38 34 M34 19 L41 22 M51 20 L40 26 M66 46 L40 42 M56 36 L53 44 M59 55 L52 44" fill="none" stroke="#DCFCE7" stroke-width="1.35" />
+            <circle cx="38" cy="39" r="11" fill="rgba(26, 36, 27, 0.22)" stroke="none" />
+            <circle cx="33" cy="36" r="5.6" fill="#DC2626" />
+            <circle cx="42.5" cy="33" r="5.2" fill="#DC2626" />
+            <circle cx="41.5" cy="43" r="5.4" fill="#DC2626" />
+            <circle cx="31.5" cy="44" r="4.8" fill="#DC2626" />
+            <circle cx="31.2" cy="34.2" r="1.6" fill="#FFFFFF" stroke="none" />
+            <circle cx="40.8" cy="31.3" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="39.8" cy="41.2" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="30" cy="42.5" r="1.3" fill="#FFFFFF" stroke="none" />
+          </g>
+        </svg>
+
+        <div class="scene-top-bar">
+          <h2 id="scene-title">Estación Postal del Buzón</h2>
+          <span id="scene-status" class="scene-status">Esperando tu carta...</span>
+        </div>
+
+        <div class="scene-frame">
+          <div
+            id="santa-scene"
+            class="scene-stage"
+            role="img"
+            aria-label="Escena navideña con un elfo subiendo la escalera hacia el buzón rojo y un goblin reaccionando a la izquierda"
+          >
+            <img
+              class="scene-bg"
+              src="/assets/fondo-navideno.jpeg"
+              alt="Estación postal navideña con buzón rojo, escalera de madera y aurora boreal"
+            />
+
+            <!-- Goblin a la izquierda -->
+            <div id="grinch-actor" class="actor-goblin grinch-protest">
+              <div class="goblin-sparkles" aria-hidden="true">
+                <span class="sparkle s1">✦</span>
+                <span class="sparkle s2">★</span>
+                <span class="sparkle s3">✦</span>
+                <span class="sparkle s4">✧</span>
+              </div>
+              <div
+                id="goblin-sprite"
+                class="sprite-sheet goblin-sprite"
+                role="img"
+                aria-label="Goblin reaccionando junto al buzón"
+              ></div>
+            </div>
+
+            <!-- Elfo subiendo la escalera -->
+            <div id="elf-actor" class="actor-elf">
+              <div
+                id="elf-sprite"
+                class="sprite-sheet elf-sprite"
+                role="img"
+                aria-label="Elfo cartero trepando con sobre sellado"
+              ></div>
+            </div>
+
+            <!-- Sobre flotante al depositar la carta -->
+            <div id="mail-fly" class="mail-fly" aria-hidden="true">✉️</div>
+
+            <!-- Canvas superpuesto para fuegos artificiales -->
+            <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card letters-panel" aria-labelledby="recent-title">
+        <!-- Adornos de muérdago/acebo en esquinas superiores -->
+        <svg class="holly-corner holly-tl" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#1A241B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M36 38 C30 29 24 27 18 24 C20 30 16 34 9 37 C15 41 16 46 13 53 C21 50 27 50 34 43 Z" fill="#166534" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#15803D" />
+            <path d="M38 35 C42 26 44 17 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#166534" stroke="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#15803D" />
+            <path d="M38 41 C49 42 60 44 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#166534" stroke="none" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="none" />
+            <path d="M13 38 L33 40 M20 30 L24 39 M18 47 L25 40 M44 11 L38 34 M34 19 L41 22 M51 20 L40 26 M66 46 L40 42 M56 36 L53 44 M59 55 L52 44" fill="none" stroke="#DCFCE7" stroke-width="1.35" />
+            <circle cx="38" cy="39" r="11" fill="rgba(26, 36, 27, 0.22)" stroke="none" />
+            <circle cx="33" cy="36" r="5.6" fill="#DC2626" />
+            <circle cx="42.5" cy="33" r="5.2" fill="#DC2626" />
+            <circle cx="41.5" cy="43" r="5.4" fill="#DC2626" />
+            <circle cx="31.5" cy="44" r="4.8" fill="#DC2626" />
+            <circle cx="31.2" cy="34.2" r="1.6" fill="#FFFFFF" stroke="none" />
+            <circle cx="40.8" cy="31.3" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="39.8" cy="41.2" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="30" cy="42.5" r="1.3" fill="#FFFFFF" stroke="none" />
+          </g>
+        </svg>
+        <svg class="holly-corner holly-tr" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#1A241B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M36 38 C30 29 24 27 18 24 C20 30 16 34 9 37 C15 41 16 46 13 53 C21 50 27 50 34 43 Z" fill="#166534" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#15803D" />
+            <path d="M38 35 C42 26 44 17 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="#166534" stroke="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#15803D" />
+            <path d="M38 41 C49 42 60 44 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="#166534" stroke="none" />
+            <path d="M36 36 C30 26 30 19 28 12 C35 16 39 12 45 7 C47 14 52 17 58 18 C52 24 50 30 40 36 Z" fill="none" />
+            <path d="M38 39 C47 33 55 34 62 30 C60 38 65 42 71 46 C64 49 62 55 64 62 C55 58 48 56 39 45 Z" fill="none" />
+            <path d="M13 38 L33 40 M20 30 L24 39 M18 47 L25 40 M44 11 L38 34 M34 19 L41 22 M51 20 L40 26 M66 46 L40 42 M56 36 L53 44 M59 55 L52 44" fill="none" stroke="#DCFCE7" stroke-width="1.35" />
+            <circle cx="38" cy="39" r="11" fill="rgba(26, 36, 27, 0.22)" stroke="none" />
+            <circle cx="33" cy="36" r="5.6" fill="#DC2626" />
+            <circle cx="42.5" cy="33" r="5.2" fill="#DC2626" />
+            <circle cx="41.5" cy="43" r="5.4" fill="#DC2626" />
+            <circle cx="31.5" cy="44" r="4.8" fill="#DC2626" />
+            <circle cx="31.2" cy="34.2" r="1.6" fill="#FFFFFF" stroke="none" />
+            <circle cx="40.8" cy="31.3" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="39.8" cy="41.2" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="30" cy="42.5" r="1.3" fill="#FFFFFF" stroke="none" />
+          </g>
+        </svg>
+
+        <div class="card-header">
+          <h2 id="recent-title">Cartas recientes</h2>
+          <span class="letters-count" id="letters-count">0 cartas</span>
+        </div>
+        <div id="letters-list" class="letters-list">
+          <p class="empty-state">Cargando correspondencia del Polo Norte...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- POSTAL ANIMADA DE RESPUESTA DE SANTA -->
+  <div
+    id="santa-postcard-modal"
+    class="postcard-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="postcard-title"
+    hidden
+  >
+    <article class="santa-postcard">
+      <button
+        id="close-postcard-btn"
+        type="button"
+        class="postcard-close-btn"
+        aria-label="Cerrar postal de Santa"
+      >
+        ✕ Cerrar
+      </button>
+
+      <div class="postcard-content">
+        <span class="postcard-eyebrow">Respuesta oficial del Polo Norte</span>
+        <h3 id="postcard-title" class="postcard-recipient"></h3>
+        <div id="postcard-reply" class="postcard-reply"></div>
+        <div class="postcard-signature">— Santa Claus · Taller del Polo Norte</div>
+      </div>
+    </article>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
